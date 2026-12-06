@@ -1,65 +1,34 @@
-# AI-Powered-Resume-Screening-System and ranking system
+# AI-Powered Resume Screening System
 
-# Overview
-The AI-Powered Resume Screening System is a web application designed to automate the process of categorizing resumes based on their content. Built using Python and Streamlit, this system leverages machine learning to predict the job category of a resume by analyzing its text. It supports resumes in PDF, DOCX, and TXT formats, making it versatile for various use cases.
+A **Machine Learning Resume Classification & Screening Web App** built with **Python, Streamlit, TF-IDF, and Scikit-Learn**.
 
-This project is ideal for recruiters, HR professionals, and organizations looking to streamline their resume screening process and improve efficiency.
+## Overview
 
-# Features
-Resume Text Extraction: Extracts text from PDF, DOCX, and TXT files.
+Classifies uploaded resumes into target job categories using a trained TF-IDF + Scikit-Learn classification pipeline (`Resume_Screening_Model.ipynb`) served through an interactive Streamlit interface (`app.py`).
 
-Text Cleaning: Preprocesses and cleans resume text for better analysis.
+## Key Features
 
-Job Category Prediction: Uses a pre-trained machine learning model to predict the job category of a resume.
+- **Multi-Format Resume Support:** Accepts `PDF`, `DOCX`, and `TXT` resumes.
+- **TF-IDF Feature Extraction:** Uses pre-trained `tfidf.pkl`, `encoder.pkl`, and `clf.zip` model artifacts for fast inference.
+- **Text Cleaning Pipeline:** Strips URLs, special characters, and formatting noise before classification.
+- **Streamlit Dashboard:** Instant category prediction in the browser.
 
-User-Friendly Interface: Built with Streamlit for an intuitive and interactive webinterface.
+## Tech Stack
 
-Flexible File Support: Handles multiple file formats for convenience.
+- **Language:** Python
+- **ML / NLP:** Scikit-Learn, TF-IDF Vectorizer, LabelEncoder, Pandas, NumPy
+- **Web UI:** Streamlit
 
-# How It Works
-Upload a Resume: Users can upload a resume in PDF, DOCX, or TXT format.
+## Installation & Usage
 
-Text Extraction: The system extracts text from the uploaded file.
+```bash
+# 1. Clone the repository
+git clone https://github.com/Abhishek-code-ops/AI-Powered-Resume-Screening-System.git
+cd AI-Powered-Resume-Screening-System
 
-Text Cleaning: The extracted text is cleaned and preprocessed to remove unnecessary elements (e.g., URLs, special characters).
+# 2. Install dependencies
+pip install streamlit scikit-learn pandas numpy PyPDF2
 
-Prediction: The cleaned text is passed through a pre-trained machine learning model to predict the job category.
-
-Result Display: The predicted job category is displayed to the user.
-
-# Technologies Used
-Python: Core programming language.
-
-Streamlit: For building the web application interface.
-
-Scikit-learn: For machine learning model training and prediction.
-
-PyPDF2: For extracting text from PDF files.
-
-python-docx: For extracting text from DOCX files.
-
-Pickle: For loading pre-trained models and vectorizers.
-
-Regex (re): For text cleaning and preprocessing.
-
-# Usage
-Open the app in your browser after running the Streamlit command.
-
-Upload a resume file (PDF, DOCX, or TXT).
-
-View the extracted text (optional).
-
-See the predicted job category for the uploaded resume.
-
-# Pre-Trained Models
-The system uses the following pre-trained models and files:
-
-clf.pkl: Trained classifier for job category prediction. (Skipped this file in the repository due to size issue)
-
-tfidf.pkl: TF-IDF vectorizer for text transformation.
-
-encoder.pkl: Label encoder for decoding predicted categories.
-
-Ensure these files are present in the project directory for the system to function correctly.
-
-Enjoy using the AI-Powered Resume Screening System! 🚀
+# 3. Run the Streamlit app
+streamlit run app.py
+```
